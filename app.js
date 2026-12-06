@@ -1,6 +1,6 @@
 import { T } from './js/i18n.js';
 import { setupExports } from './js/exports.js';
-const VERSION = '0.13.2';
+const VERSION = '0.14.0';
 const API = 'https://maqyabqedzofmlcohfdc.supabase.co/functions/v1/veille';
 const KEY = 've:data';
 const SKEY = 've:settings';
@@ -863,6 +863,8 @@ $('mobileMenu').addEventListener('click',()=>{const expanded=$('bottomNav').clas
 $('navHelp').addEventListener('click',()=>{closeMobileMenu();$('helpDialog').showModal();});
 $('helpSettings').addEventListener('click',()=>{$('helpDialog').close();$('settingsBtn').click();});
 $('dashLocationBtn').addEventListener('click',()=>{setTab('alerts');$('locTrigger').focus();$('locTrigger').scrollIntoView({block:'center'});});
+$('heroApplications').addEventListener('click',()=>setTab('applications'));
+$('heroAlerts').addEventListener('click',()=>setTab('alerts'));
 $('dashCriteriaBtn').addEventListener('click',()=>setTab('alerts'));
 $('allRecent').addEventListener('click',()=>setTab('offers'));
 $('allApps').addEventListener('click',()=>setTab('applications'));
@@ -938,6 +940,9 @@ function renderDashboard() {
   const applications=offers.filter(o=>['applied','interview','rejected'].includes(o.status));
   const interviews=applications.filter(o=>o.status==='interview');
   const rejected=applications.filter(o=>o.status==='rejected');
+  $('overviewDate').textContent = new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' });
+  $('heroAlertState').textContent = t(data.active ? 'glassAlertsOn' : 'glassAlertsOff');
+  $('heroInterviews').textContent = historyLoaded ? interviews.length : '—';
   const recentWeek=offers.filter(o=>Date.parse(o.sent_at)>=Date.now()-7*DAY).length;
   $('dashRecv').textContent=historyLoaded?offers.length:'—';
   $('dashApp').textContent=historyLoaded?applications.length:'—';
