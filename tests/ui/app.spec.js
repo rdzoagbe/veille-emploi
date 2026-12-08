@@ -186,7 +186,16 @@ test('new workspace uses real account metrics, searches history and navigates to
  await expect(page.locator('#dashApp')).toHaveText('1');
  await expect(page.locator('#dashImported')).toHaveText('1');
  await expect(page.locator('#dashAlert')).toHaveText('1');
+ await expect(page.locator('#heroInterviews')).toHaveText('0');
+ await expect(page.locator('#heroAlertState')).toHaveText('Your alerts are active');
  await page.screenshot({path:'ui-previews/mobile-dashboard.png',fullPage:true});
+ await page.locator('#heroApplications').click();
+ await expect(page.locator('#historyTitle')).toHaveText('Applications');
+ await page.screenshot({path:'ui-previews/mobile-applications.png',fullPage:true});
+ await page.locator('#navHome').click();
+ await page.locator('#heroAlerts').click();
+ await expect(page.locator('#locTrigger')).toBeVisible();
+ await page.locator('#navHome').click();
  await page.locator('#dashQuery').fill('Cloud');
  await page.locator('#dashSearchForm button[type=submit]').click();
  await expect(page.locator('.offer-card')).toHaveCount(1);
@@ -205,6 +214,11 @@ test('new workspace uses real account metrics, searches history and navigates to
  await page.setViewportSize({width:1440,height:900});
  await expect(page.locator('#navStats')).toBeVisible();
  await page.screenshot({path:'ui-previews/desktop-dashboard.png',fullPage:true});
+ await page.locator('#heroApplications').click();
+ await page.screenshot({path:'ui-previews/desktop-applications.png',fullPage:true});
+ await page.locator('#navHome').click();
+ await page.evaluate(()=>document.documentElement.dataset.theme='dark');
+ await page.screenshot({path:'ui-previews/desktop-dark.png',fullPage:true});
  await page.locator('#navStats').click();
  await expect(page.locator('#historyWeeks')).toBeVisible();
  await page.locator('#navMail').click();

@@ -1,5 +1,7 @@
 export const T = {
   fr: {
+    workspaceLabel: 'MON ESPACE EMPLOI', glassHeroTitle: 'La suite commence ici.', glassHeroLead: 'Des opportunités à explorer. Des candidatures à faire avancer. Tout est réuni, à ton rythme.', glassFocus: 'EN CONVERSATION', glassFocusNote: 'Chaque échange est une nouvelle possibilité.', glassAlertsOn: 'Ta veille est active', glassAlertsOff: 'Ta veille est désactivée',
+
     install: "Installer l'app", settings: 'Réglages', close: 'Fermer',
     beta: "<b>Version bêta.</b> Tes alertes arrivent par email. Ton CV reste sur ton téléphone : seuls tes critères de recherche et ton email sont envoyés pour préparer tes alertes.",
     cFirstConfirm: 'premier email juste après ta confirmation', pending: 'EN ATTENTE', statusPending: 'Ouvre l’email envoyé à {e} et clique sur « Confirmer mes alertes » pour démarrer. Pense à regarder dans les spams.',
@@ -87,6 +89,8 @@ export const T = {
     testVersion: 'bêta', at: 'à', remove: 'Retirer', add: 'Ajouter', noMatch: 'Aucun lieu trouvé',
   },
   en: {
+    workspaceLabel: 'MY JOB SEARCH', glassHeroTitle: 'Your next chapter starts here.', glassHeroLead: 'Opportunities to explore. Applications to move forward. Everything together, at your pace.', glassFocus: 'IN CONVERSATION', glassFocusNote: 'Every conversation is a new possibility.', glassAlertsOn: 'Your alerts are active', glassAlertsOff: 'Your alerts are off',
+
     install: 'Install app', settings: 'Settings', close: 'Close',
     beta: '<b>Beta version.</b> Your alerts arrive by email. Your CV stays on your phone: only your search criteria and your email are sent to prepare your alerts.',
     cFirstConfirm: 'first email right after you confirm', pending: 'WAITING', statusPending: 'Open the email sent to {e} and click “Confirm my alerts” to start. Check your spam folder too.',
