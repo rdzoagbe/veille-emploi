@@ -34,3 +34,21 @@ button,a,input,select{touch-action:manipulation}button{transition:background .18
 :root[data-theme="dark"]{--bg:#291e25;--surface:#362630;--sunken:#422e39;--fg:#f9eee8;--muted:#d0b6bf;--line:#624450;--accent:#edb3c9;--accent-ink:#3b1b2b;--accent-soft:#5e3449;--good:#a3d0b1;--danger:#ffacb9;--signal:#efbd8e;color-scheme:dark}:root[data-theme="dark"] body{background:radial-gradient(ellipse at 90% 5%,#704052,transparent 65%),#291e25}
 @media(prefers-reduced-motion:no-preference){.welcome-hero{animation:glass-enter .45s ease-out both}@keyframes glass-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}}
 @media print{body{background:white!important}.overview-heading,.history-eyebrow{display:none!important}.card,.offer-card,.stat{backdrop-filter:none!important;box-shadow:none!important}}
+/* Reference motion: staggered spatial entrances, spring feedback, decorative launch. */
+.workspace-intro{position:fixed;inset:0;z-index:150;display:grid;place-items:center;pointer-events:none;background:radial-gradient(ellipse at center,#65364b,#21131c 75%);color:#fff3e9}
+.workspace-intro-stage{display:grid;justify-items:center;gap:20px}.workspace-intro-stage svg{width:64px;height:64px;filter:drop-shadow(0 0 22px #efb3c9)}.workspace-intro-stage strong{font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:.08em}
+@media(prefers-reduced-motion:no-preference){
+ .welcome-hero{animation:none}
+ .hero-actions button,.offer-card,.recent-row,.pipeline-row,.bottom-nav button{transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .3s}
+ .hero-actions button:active,.bottom-nav button:active{transform:scale(.95)}
+ @media(hover:hover) and (pointer:fine){
+  .offer-card:hover{transform:perspective(1400px) translateY(-4px) rotateX(1deg)}
+  .hero-actions button:hover{transform:translateY(-3px)}
+  .recent-row:hover,.pipeline-row:hover{transform:translateX(4px)}
+ }
+}
+@media(prefers-reduced-motion:reduce){.workspace-intro{display:none}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{.workspace-intro{display:none!important}}
+
+@property --reveal-radius{syntax:"<length>";inherits:false;initial-value:-80px}
+.workspace-intro{mask-image:radial-gradient(circle at center,transparent var(--reveal-radius),#000 calc(var(--reveal-radius) + 60px))}
