@@ -21,7 +21,13 @@ export function setupWorkspaceMotion() {
   reduce.addEventListener('change', () => { if (reduce.matches) stop(); });
   // Interaction can always dismiss the decorative opening without blocking a control.
   for (const event of ['pointerdown', 'keydown']) document.addEventListener(event, () => {
-    if (intro) stop();
+    if (intro) {
+      const overlay = intro;
+      for (const animation of running) {
+        if (overlay.contains(animation.effect?.target)) animation.cancel();
+      }
+      overlay.remove(); intro = null;
+    }
   }, {capture:true});
   const observer = new IntersectionObserver(entries => {
     entries.filter(e => e.isIntersecting).sort((a,b) => a.boundingClientRect.top-b.boundingClientRect.top || a.boundingClientRect.left-b.boundingClientRect.left).forEach(({target}, index) => {
