@@ -1,5 +1,6 @@
 export const T = {
   fr: {
+    navCvAlerts: "CV & Alertes",
     workspaceLabel: 'MON ESPACE EMPLOI', glassHeroTitle: 'La suite commence ici.', glassHeroLead: 'Des opportunités à explorer. Des candidatures à faire avancer. Tout est réuni, à ton rythme.', glassFocus: 'EN CONVERSATION', glassFocusNote: 'Chaque échange est une nouvelle possibilité.', glassAlertsOn: 'Ta veille est active', glassAlertsOff: 'Ta veille est désactivée',
 
     install: "Installer l'app", settings: 'Réglages', close: 'Fermer',
@@ -89,6 +90,7 @@ export const T = {
     testVersion: 'bêta', at: 'à', remove: 'Retirer', add: 'Ajouter', noMatch: 'Aucun lieu trouvé',
   },
   en: {
+    navCvAlerts: "CV & Alerts",
     workspaceLabel: 'MY JOB SEARCH', glassHeroTitle: 'Your next chapter starts here.', glassHeroLead: 'Opportunities to explore. Applications to move forward. Everything together, at your pace.', glassFocus: 'IN CONVERSATION', glassFocusNote: 'Every conversation is a new possibility.', glassAlertsOn: 'Your alerts are active', glassAlertsOff: 'Your alerts are off',
 
     install: 'Install app', settings: 'Settings', close: 'Close',

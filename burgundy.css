@@ -52,3 +52,17 @@ button,a,input,select{touch-action:manipulation}button{transition:background .18
 
 @property --reveal-radius{syntax:"<length>";inherits:false;initial-value:-80px}
 .workspace-intro{mask-image:radial-gradient(circle at center,transparent var(--reveal-radius),#000 calc(var(--reveal-radius) + 60px))}
+
+/* Five primary mobile destinations, with Home in the centre. */
+@media(max-width:899px){
+ .bottom-nav,.bottom-nav.expanded{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+ .bottom-nav #navSettings{display:grid;margin-top:0}
+ .bottom-nav #navHome{background:var(--accent-soft);color:var(--accent)}
+ .bottom-nav #navHome.on{background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 12px #54263825}
+ .bottom-nav #navHome svg{width:24px;height:24px}
+ .bottom-nav.expanded .desktop-extra{grid-column:span 5}
+ .bottom-nav button{min-height:54px}
+}
+@media(min-width:900px){
+ #navHome{order:1}#navOffers{order:2}#navApplications{order:3}#navAlerts{order:4}#navMail{order:5}#navStats{order:6}#navSettings{order:7}#navHelp{order:8}.bottom-nav .free-panel{order:9}
+}
