@@ -1,4 +1,4 @@
-const CACHE = 've-v0.14.1';
+const CACHE = 've-v0.14.2';
 const ASSETS = ['./', 'index.html', 'styles.css', 'workspace.css', 'burgundy.css', 'app.js', 'js/motion.js', 'js/i18n.js', 'js/history.js', 'js/exports.js', 'geo.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 

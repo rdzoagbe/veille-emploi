@@ -2,7 +2,7 @@ import { setupWorkspaceMotion } from './js/motion.js';
 const showWorkspaceMotion = setupWorkspaceMotion();
 import { T } from './js/i18n.js';
 import { setupExports } from './js/exports.js';
-const VERSION = '0.14.1';
+const VERSION = '0.14.2';
 const API = 'https://maqyabqedzofmlcohfdc.supabase.co/functions/v1/veille';
 const KEY = 've:data';
 const SKEY = 've:settings';
